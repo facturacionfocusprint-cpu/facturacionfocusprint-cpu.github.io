@@ -3,7 +3,7 @@
  --paper:#f5f1e8;--paper2:#ebe5d8;--white:#fffdf8;--ink:#1a1714;--ink2:#4d463d;--ink3:#6b6358;--line:rgba(26,23,20,.16);
  --aqua:#85ced1;/* PANTONE 14-4812 Aqua Splash, color del año 2027 */
  --navy:#0d1b50;--c:#0079b4;--m:#c8006a;--y:#ffe500;--wa:#25d366;--wai:#0b2b16;--acc:var(--m);
- --disp:"Barlow Condensed",system-ui,sans-serif;--text:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+ --disp:"Barlow Condensed","Barlow Fallback",system-ui,sans-serif;--text:"IBM Plex Sans","Plex Fallback",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
  --pad:clamp(18px,4vw,48px);--max:1320px;--hh:72px;--r:3px;
 }
 *,*:before,*:after{box-sizing:border-box}
@@ -462,3 +462,9 @@ main img[referrerpolicy]{display:block;outline:var(--pfw) solid var(--aqua);outl
 @media (min-width:901px){.prem-ph li:first-child picture{flex:1}}
 @media (max-width:900px){.prem-ph figure{height:auto}}
 .mosaic picture,.pf li.w2 .im picture{height:100%}
+
+/* Letras de respaldo con las mismas proporciones que las de Google Fonts:
+   evitan que la página "brinque" cuando llegan las letras reales (CLS). */
+@font-face{font-family:"Barlow Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Arial");font-weight:700 800;size-adjust:68.6%}
+@font-face{font-family:"Plex Fallback";src:local("Arial");font-weight:400 500}
+@font-face{font-family:"Plex Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Arial");font-weight:600 700;size-adjust:97%}

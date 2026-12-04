@@ -4,7 +4,7 @@ const { NEG, MSG, SVC, PF, REMOTE, REVIEWS } = require('./data');
 const PAGES = require('./pages');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://focusprint.mx';
-const V = 'v=4';
+const V = 'v=5';
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const wa = k => `https://wa.me/${NEG.wa}?text=${encodeURIComponent(MSG[k] || MSG.general)}`;
