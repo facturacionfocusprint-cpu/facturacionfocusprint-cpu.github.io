@@ -78,9 +78,9 @@ ${header()}
     ${svcCard('uv', 4)}
     ${svcCard('bordado', 5)}
     <article class="card laser" id="laser"><div class="ph">${pic(SVC.laser.img, 'Termo con nombre grabado en láser dentro de la máquina', '(max-width:900px) 100vw, 520px')}</div>
-      <div class="bd"><span class="num">06 · ${SVC.laser.tags}</span><h3>${SVC.laser.name}</h3><p class="ben">${SVC.laser.ben}</p><p class="d">${SVC.laser.d}</p>
+      <div class="bd"><span class="num">06 · ${SVC.laser.tags}</span><h3><a href="${SVC.laser.url}" data-loc="servicios">${SVC.laser.name}</a></h3><p class="ben">${SVC.laser.ben}</p><p class="d">${SVC.laser.d}</p>
       <ul class="also"><li>Corte láser y CNC de acrílico, MDF y madera</li><li>Grabado láser de nombres y logotipos</li><li>Displays, exhibidores y portamenús</li><li>Letras y piezas para letreros</li><li>Reconocimientos y placas</li><li>Regalos corporativos</li></ul>
-      <div class="acts">${waBtn('laser', 'Cotizar corte o grabado', 'servicios-laser', 'btn wa')}</div></div></article>
+      <div class="acts"><a class="tlink" href="${SVC.laser.url}" data-loc="servicios-laser">Ver corte y grabado láser →</a>${waBtn('laser', 'Cotizar corte o grabado', 'servicios-laser', 'btn wa')}</div></div></article>
   </div>
 </div></section>
 
@@ -158,9 +158,9 @@ ${dialog()}
         crumbsLd(s.name, s.url),
       ]
     };
-    const others = ORDER.filter(k => k !== S.key && k !== 'laser');
+    const others = ORDER.filter(k => k !== S.key);
     return {
-      file: s.url.slice(1) + '.html', html: `${head({ title: S.title, desc: S.desc, path: s.url, og: S.key, preload: S.hero[0], preloadSizes: '(max-width:900px) 92vw, 560px', ld })}
+      file: s.url.slice(1) + '.html', html: `${head({ title: S.title, desc: S.desc, path: s.url, og: S.og || S.key, preload: S.hero[0], preloadSizes: '(max-width:900px) 92vw, 560px', ld })}
 <body data-page="${S.key}" class="s-${S.key}">
 ${header(S.key)}
 <main id="contenido">
@@ -224,7 +224,7 @@ ${S.feature}
 
 <section aria-labelledby="h-otros"><div class="wrap">
   <div class="sec-h"><div><p class="kick">También hacemos</p><h2 id="h-otros">Otros servicios del taller</h2></div><p>Si tu proyecto lleva varias cosas, cotízalo todo junto.</p></div>
-  <div class="others">${others.map(k => `<a href="${SVC[k].url}" data-loc="otros">${pic(SVC[k].img, '', '(max-width:600px) 50vw, 260px')}<b>${SVC[k].name}</b></a>`).join('')}<a href="/#laser" data-loc="otros">${pic('pf-termo', '', '(max-width:600px) 50vw, 260px')}<b>${SVC.laser.name}</b></a></div>
+  <div class="others">${others.map(k => `<a href="${SVC[k].url}" data-loc="otros">${pic(SVC[k].img, '', '(max-width:600px) 50vw, 260px')}<b>${SVC[k].name}</b></a>`).join('')}</div>
 </div></section>
 
 ${contact(S.key)}
@@ -274,7 +274,10 @@ ${dialog()}
     pros: [['Hechos en nuestro taller', 'Imprimimos y cortamos aquí, sin intermediarios.'], ['Pedidos pequeños o por volumen', 'Dinos cuántas piezas necesitas y te cotizamos.'], ['Varios diseños en una orden', 'Puedes mezclar diseños y tamaños.'], ['Te ayudamos con el archivo', 'Si tu diseño no está listo para imprimir, lo preparamos contigo.']],
     relH: 'Stickers que hemos hecho', procP: 'Con tu diseño, la medida y la cantidad podemos cotizarte.',
     step1: 'Tu diseño, la medida, la cantidad y el tipo de vinil o acabado que te interesa.',
-    faq: [['¿Cuál es el pedido mínimo?', 'Hacemos pedidos pequeños y por volumen; dinos cuántas piezas necesitas y te cotizamos.'],
+    faq: [['¿Dónde hacen stickers personalizados en Culiacán?', 'En Focus Print, taller de producción gráfica en Blvd. Emiliano Zapata 1195, Los Pinos, Culiacán. Imprimimos y cortamos los stickers aquí mismo; cotiza por WhatsApp al 667 698 9710.'],
+      ['¿Quién hace stickers con relieve, holográficos o metalizados en Culiacán?', 'En Focus Print hacemos stickers premium con relieve que se siente al tacto, barniz a registro, vinil holográfico, metalizado oro o plata y vinil transparente, cortados a la forma de tu diseño.'],
+      ['¿Hacen etiquetas para producto?', 'Sí. Hacemos etiquetas para alimentos, bebidas, velas, salsas y cosméticos, en hoja o en rollo, en pedidos pequeños o por volumen.'],
+      ['¿Cuál es el pedido mínimo?', 'Hacemos pedidos pequeños y por volumen; dinos cuántas piezas necesitas y te cotizamos.'],
       ['¿Los stickers resisten el agua y el sol?', 'La impresión UV sobre vinil tolera el agua y el uso diario. Cuánto dura depende del vinil, del acabado y de dónde se va a pegar; cuéntanos el uso y te recomendamos el material adecuado.'],
       ['¿Puedo pedir varios diseños?', 'Sí, en una misma orden puedes mezclar diseños y tamaños.'],
       ['¿Qué archivo necesito?', 'De preferencia vectorial (PDF, AI o CorelDRAW) o una imagen en alta resolución. Si no lo tienes, te ayudamos con el diseño.'],
@@ -313,7 +316,9 @@ ${dialog()}
     pros: [['Fabricación propia', 'Cortamos en CNC y láser y armamos estructuras en nuestro taller.'], ['Instalación con nuestro equipo', 'Instalamos en Culiacán y Navolato; te lo confirmamos al cotizar.'], ['Diseño adaptado', 'Adaptamos tu logotipo a la fachada y al espacio.'], ['Trabajos que puedes ver', 'Te mostramos letreros instalados en la ciudad.']],
     relH: 'Letreros y fachadas que hemos hecho', procP: 'Con una foto de tu fachada y las medidas aproximadas podemos empezar.',
     step1: 'Una foto de tu fachada o del lugar, las medidas aproximadas y tu logotipo.',
-    faq: [['¿Incluye instalación?', 'Instalamos en Culiacán y Navolato; te lo confirmamos en la cotización.'],
+    faq: [['¿Quién hace letreros luminosos y de neón LED en Culiacán?', 'Focus Print fabrica e instala letreros luminosos, neón LED, letras 3D, cajas de luz, fachadas de Alucobond y tótems en Culiacán. El taller está en Blvd. Emiliano Zapata 1195, Los Pinos; cotiza por WhatsApp al 667 698 9710.'],
+      ['¿Instalan letreros en Navolato?', 'Sí. Nuestro equipo instala en Culiacán y Navolato, y también enviamos a otras ciudades.'],
+      ['¿Incluye instalación?', 'Instalamos en Culiacán y Navolato; te lo confirmamos en la cotización.'],
       ['¿Qué tipo de letrero me conviene?', 'Depende de dónde va, desde qué distancia se tiene que leer y si necesitas que se vea de noche. Con una foto del lugar y las medidas te recomendamos opciones.'],
       ['¿Cuánto consume un letrero LED?', 'La iluminación LED consume mucho menos que el neón de vidrio o los tubos fluorescentes. El consumo exacto depende del tamaño y del tipo de letrero.'],
       ['¿Me ayudan con el diseño?', 'Sí, adaptamos tu logotipo a la fachada.']],
@@ -350,7 +355,9 @@ ${dialog()}
     pros: [['Diseño adaptado a tu modelo', 'Acomodamos el diseño a puertas, ventanas y curvas.'], ['Total o parcial', 'Desde un logotipo en la puerta hasta el vehículo completo.'], ['Instalación con nuestro equipo', 'No subcontratamos la instalación.'], ['Material según el uso', 'Te recomendamos vinil y protección según dónde va y cuánto se expone al sol.']],
     relH: 'Rotulación y viniles que hemos hecho', procP: 'Para vehículos necesitamos marca, modelo, año y fotos; para locales, fotos y medidas.',
     step1: 'Fotos y medidas del lugar, o marca, modelo y año de tu vehículo con fotos de los costados, y tu logotipo.',
-    faq: [['¿Qué necesito para cotizar la rotulación de mi vehículo?', 'Marca, modelo y año, fotos de los costados y tu logotipo.'],
+    faq: [['¿Dónde rotulan camionetas y flotillas en Culiacán?', 'En Focus Print rotulamos autos, camionetas y flotillas completas; imprimimos e instalamos con nuestro propio equipo en Culiacán y Navolato. Cotiza por WhatsApp al 667 698 9710.'],
+      ['¿Hacen vinil para vitrinas y cristales?', 'Sí: vinil impreso o de corte para vitrinas, microperforado, vinil esmerilado y gráficos para muros.'],
+      ['¿Qué necesito para cotizar la rotulación de mi vehículo?', 'Marca, modelo y año, fotos de los costados y tu logotipo.'],
       ['¿Rotulan flotillas completas?', 'Sí. Adaptamos el mismo diseño a cada unidad de tu flotilla.'],
       ['¿El vinil daña la pintura o el cristal?', 'Si la pintura es original y está en buen estado, un vinil de calidad bien instalado y retirado no debería dañarla. Te lo confirmamos al revisar tu vehículo.'],
       ['¿Cuánto dura una lona o un vinil en exterior?', 'Depende del material y de la exposición al sol; te recomendamos la mejor opción al cotizar.']],
@@ -385,7 +392,9 @@ ${dialog()}
     pros: [['Desde una pieza', 'Imprimimos una sola pieza o pedidos por volumen.'], ['Tres tipos de impresión', 'Cama plana, rollo y rotativa en el mismo taller.'], ['Acabados por capas', 'Tinta blanca, barniz y relieve.'], ['Pruebas antes de producir', 'Hacemos prototipos para validar el diseño.']],
     relH: 'Impresión UV que hemos hecho', procP: 'Con la pieza o el material, las medidas y la cantidad podemos cotizarte.',
     step1: 'Tu idea, logotipo o una foto de la pieza, con medidas, cantidad y el acabado que te interesa.',
-    faq: [['¿Hacen pocas piezas?', 'Sí. Imprimimos desde una pieza hasta pedidos por volumen.'],
+    faq: [['¿Dónde hacen impresión UV en Culiacán?', 'En Focus Print imprimimos en UV a todo color sobre acrílico, MDF, PVC, aluminio, vidrio, madera, termos y vasos, con tinta blanca, barniz y relieve. El taller está en Blvd. Emiliano Zapata 1195, Los Pinos, Culiacán.'],
+      ['¿Pueden imprimir termos o vasos con mi logotipo?', 'Sí. Imprimimos directo sobre termos y vasos con impresión UV, desde una pieza hasta pedidos por volumen.'],
+      ['¿Hacen pocas piezas?', 'Sí. Imprimimos desde una pieza hasta pedidos por volumen.'],
       ['¿Qué archivo necesito?', 'De preferencia vectorial (PDF, AI o CorelDRAW) o una imagen en alta resolución. Si no lo tienes, te ayudamos con el diseño.'],
       ['¿La impresión UV sirve para exterior?', 'Depende del material, del acabado y de cuánto sol recibe la pieza. Para piezas en exterior te recomendamos el material y el acabado adecuados al cotizar.'],
       ['¿Cuál es la medida máxima de impresión?', 'Depende del tipo de impresión y del material. Mándanos las medidas de tu pieza y te confirmamos.'],
@@ -420,12 +429,48 @@ ${dialog()}
     pros: [['Digitalizamos tu logo', 'No necesitas un archivo especial para bordado.'], ['Tus prendas o las nuestras', 'Las dos opciones; te lo cotizamos como prefieras.'], ['Bordadora para gorras', 'Equipo especializado para frente y costados.'], ['Bordado y DTF', 'Si tu diseño tiene muchos colores, te proponemos DTF.']],
     relH: 'Bordados que hemos hecho', procP: 'Con tu logotipo, la prenda y la cantidad podemos cotizarte.',
     step1: 'Tu logotipo, el tipo de prenda, la cantidad y dónde va el bordado.',
-    faq: [['¿Qué necesito para cotizar?', 'Tu logotipo, el tipo de prenda, la cantidad y dónde va el bordado.'],
+    faq: [['¿Dónde bordan uniformes en Culiacán?', 'En Focus Print bordamos tu logotipo en uniformes, camisas, gorras y chamarras con bordado industrial en nuestro taller de Blvd. Emiliano Zapata 1195, Los Pinos, Culiacán. Cotiza por WhatsApp al 667 698 9710.'],
+      ['¿Hacen parches bordados?', 'Sí. Hacemos parches bordados con tu logotipo para uniformes, gorras y equipos.'],
+      ['¿Digitalizan (ponchan) mi logotipo para bordar?', 'Sí. Digitalizamos tu logotipo para bordado a partir de tu archivo o de una imagen clara.'],
+      ['¿Qué necesito para cotizar?', 'Tu logotipo, el tipo de prenda, la cantidad y dónde va el bordado.'],
       ['¿Llevo mis prendas o ustedes las consiguen?', 'Las dos opciones; te lo cotizamos como prefieras.'],
       ['¿Hacen playeras estampadas?', 'Sí, con impresión DTF a todo color en playeras y sudaderas, desde pocas piezas.'],
       ['¿Cuánto tardan?', 'Depende de la cantidad; te confirmamos la fecha al cotizar.']],
     ctaH: '¿Uniformes nuevos <span>para tu equipo?</span>',
   });
 
-  return [{ file: 'index.html', html: home }, stickers, letreros, rotulacion, uv, bordado];
+  const laser = servicePage({
+    key: 'laser', cats: ['laser'], serviceType: 'Corte y grabado láser y CNC', og: 'inicio',
+    title: 'Corte y grabado láser en Culiacán: acrílico, MDF y madera | Focus Print',
+    desc: 'Corte y grabado láser y CNC en Culiacán: acrílico, MDF y madera. Displays, portamenús, letras, reconocimientos, placas y regalos grabados. Cotiza por WhatsApp.',
+    h1: 'Corte y grabado láser en Culiacán', h1html: 'Corte y grabado láser en <em>Culiacán</em>',
+    lead: 'Cortamos y grabamos acrílico, MDF y madera en láser y CNC: displays, portamenús, letras para letreros, reconocimientos, placas y regalos corporativos. Desde una pieza hasta pedidos por volumen.',
+    trust: [['Láser y CNC', 'Acrílico, MDF y madera'], ['Grabado', 'Nombres y logotipos']],
+    hero: ['pf-termo'], heroAlt: ['Termo rojo con nombre grabado en láser dentro de la máquina'], heroCap: '<b>Termo personalizado</b>Grabado láser de un nombre',
+    kick: 'Corte y grabado láser · CNC', introH: 'Piezas a la medida, cortadas aquí',
+    intro: ['Con corte láser y CNC convertimos tu diseño en piezas exactas: un portamenú en acrílico, letras para un letrero, un display de mostrador o un reconocimiento.',
+      'También grabamos nombres y logotipos para regalos personalizados y corporativos. Todo se hace en nuestro taller de Culiacán, junto con la impresión UV, los letreros y el bordado, así que puedes cotizar un proyecto completo en un solo lugar.'],
+    feature: '',
+    varH: 'Lo que cortamos y grabamos', varP: 'Si no sabes qué material elegir, dinos para qué es la pieza y te recomendamos.',
+    variants: vg([
+        ['Corte láser y CNC', 'De acrílico, MDF y madera, con la forma exacta de tu diseño.'],
+        ['Grabado láser', 'Nombres, logotipos y textos sobre la pieza.'],
+        ['Displays y exhibidores', 'Para mostrador y punto de venta, incluidos portamenús.'],
+        ['Letras y piezas para letreros', 'Letras cortadas que se integran a fachadas y anuncios.'],
+        ['Reconocimientos y placas', 'Para empresas, escuelas e instituciones.'],
+        ['Regalos corporativos', 'Piezas grabadas con el logotipo de tu empresa.'],
+      ]),
+    appsH: 'Para qué se usan', apps: [['Restaurantes y comercios', 'Portamenús, displays de mostrador y señalización.'], ['Empresas e instituciones', 'Reconocimientos, placas y regalos corporativos.'], ['Marcas y eventos', 'Piezas publicitarias y regalos personalizados.']],
+    pros: [['Hecho en nuestro taller', 'Cortamos y grabamos aquí, sin intermediarios.'], ['Una pieza o por volumen', 'Dinos cuántas piezas necesitas y te cotizamos.'], ['Proyecto completo', 'Lo combinamos con impresión UV, letreros o bordado.'], ['Te ayudamos con el archivo', 'Si tu diseño no está listo para cortar, lo preparamos contigo.']],
+    relH: 'Trabajos de corte y grabado', procP: 'Con tu diseño, las medidas y la cantidad podemos cotizarte.',
+    step1: 'Tu diseño o referencia, el material, las medidas y la cantidad.',
+    faq: [['¿Dónde hacen corte y grabado láser en Culiacán?', 'En Focus Print, taller de producción gráfica en Blvd. Emiliano Zapata 1195, Los Pinos, Culiacán. Cortamos y grabamos acrílico, MDF y madera en láser y CNC; cotiza por WhatsApp al 667 698 9710.'],
+      ['¿Qué materiales cortan?', 'Acrílico, MDF y madera, entre otros materiales. Dinos qué pieza necesitas y te confirmamos.'],
+      ['¿Graban nombres o logotipos en regalos?', 'Sí. Grabamos nombres y logotipos para regalos personalizados y corporativos.'],
+      ['¿Hacen pocas piezas?', 'Sí, desde una pieza hasta pedidos por volumen.'],
+      ['¿Qué archivo necesito?', 'De preferencia vectorial (PDF, AI o CorelDRAW). Si no lo tienes, te ayudamos con el diseño.']],
+    ctaH: '¿Tienes una pieza <span>que quieres cortar o grabar?</span>',
+  });
+
+  return [{ file: 'index.html', html: home }, stickers, letreros, rotulacion, uv, bordado, laser];
 };
