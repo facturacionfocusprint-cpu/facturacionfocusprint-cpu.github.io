@@ -1,4 +1,4 @@
-// Genera index.html y las 5 páginas de servicio.  Uso:  node _src/build.js
+// Genera index.html y las 6 páginas de servicio.  Uso:  node _src/build.js
 const fs = require('fs'), path = require('path');
 const { NEG, MSG, SVC, PF, REMOTE, REVIEWS } = require('./data');
 const PAGES = require('./pages');
@@ -144,7 +144,7 @@ const business = {
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '07:00', closes: '17:00' }],
   contactPoint: [{ '@type': 'ContactPoint', telephone: '+52 667 698 9710', contactType: 'sales', availableLanguage: 'es' }, { '@type': 'ContactPoint', telephone: '+52 667 147 7638', contactType: 'customer service', availableLanguage: 'es' }],
   sameAs: [NEG.ig, NEG.fb, NEG.maps],
-  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Servicios', itemListElement: ORDER.filter(k => k !== 'laser').map(k => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: SVC[k].name, url: SITE + SVC[k].url } })).concat([{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Corte láser, grabado láser y CNC' } }]) },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Servicios', itemListElement: ORDER.map(k => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: SVC[k].name, url: SITE + SVC[k].url } })) },
 };
 
 const ctx = { NEG, MSG, SVC, PF, REMOTE, REVIEWS, ORDER, esc, wa, waBtn, WAI, pic, rimg, pfItem, head, header, footer, contact, dialog, crumbsLd, bizRef, business, SITE };
